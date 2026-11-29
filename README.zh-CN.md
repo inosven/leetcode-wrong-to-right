@@ -43,3 +43,4 @@
 | 772 | [Basic Calculator III](https://leetcode.com/problems/basic-calculator-iii/) (Premium) | 栈与队列 | 5 | 11-17 C, 11-19 C, 11-20 B, 11-27 B | [two-stack](solutions/0772-basic-calculator-iii/two-stack.py) |
 | 994 | [Rotting Oranges](https://leetcode.com/problems/rotting-oranges/) | 图论 | 2 | 11-28 B | [multi-source-bfs](solutions/0994-rotting-oranges/multi-source-bfs.py) |
 | 1143 | [Longest Common Subsequence](https://leetcode.com/problems/longest-common-subsequence/) | 动态规划 | 2 | 11-17 C, 11-19 A | [dp-2d](solutions/1143-longest-common-subsequence/dp-2d.py) |
+| 1419 | [Minimum Number of Frogs Croaking](https://leetcode.com/problems/minimum-number-of-frogs-croaking/) | 字符串 | 1 | 11-29 C | [prefix-counts](solutions/1419-minimum-number-of-frogs-croaking/prefix-counts.py) |
