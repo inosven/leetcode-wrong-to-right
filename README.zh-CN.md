@@ -21,6 +21,7 @@
 | 121 | [Best Time to Buy and Sell Stock](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/) | 动态规划 | 1 | 11-25 B | [dp-state-machine](solutions/0121-best-time-to-buy-and-sell-stock/dp-state-machine.py), [greedy-min-price](solutions/0121-best-time-to-buy-and-sell-stock/greedy-min-price.py), [parallel](solutions/0121-best-time-to-buy-and-sell-stock/parallel.py), [parallel-class](solutions/0121-best-time-to-buy-and-sell-stock/parallel-class.py) |
 | 131 | [Palindrome Partitioning](https://leetcode.com/problems/palindrome-partitioning/) | 回溯 | 2 | 11-19 B, 11-21 B | [backtracking](solutions/0131-palindrome-partitioning/backtracking.py) |
 | 134 | [Gas Station](https://leetcode.com/problems/gas-station/) | 贪心 | 1 | 11-19 A | [greedy](solutions/0134-gas-station/greedy.py) |
+| 136 | [Single Number](https://leetcode.com/problems/single-number/) | 位运算 | 1 | 11-30 C | [xor](solutions/0136-single-number/xor.py) |
 | 142 | [Linked List Cycle II](https://leetcode.com/problems/linked-list-cycle-ii/) | 链表 | 2 | 11-17 B, 11-23 B | [floyd-fast-slow](solutions/0142-linked-list-cycle-ii/floyd-fast-slow.py) |
 | 143 | [Reorder List](https://leetcode.com/problems/reorder-list/) | 链表 | 4 | 11-23 C, 11-24 A | [array-two-pointers](solutions/0143-reorder-list/array-two-pointers.py), [reverse-second-half](solutions/0143-reorder-list/reverse-second-half.py) |
 | 149 | [Max Points on a Line](https://leetcode.com/problems/max-points-on-a-line/) | 哈希表 | 1 | 11-30 B | [anchor-slope-gcd](solutions/0149-max-points-on-a-line/anchor-slope-gcd.py) |
