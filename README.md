@@ -48,4 +48,4 @@ Result: A = solved independently · B = right idea, but with bugs · C = no idea
 | 772 | [Basic Calculator III](https://leetcode.com/problems/basic-calculator-iii/) (Premium) | Stack & Queue | 6 | 11-17 C, 11-19 C, 11-20 B, 11-27 B, 11-30 B | [two-stack](solutions/0772-basic-calculator-iii/two-stack.py) |
 | 994 | [Rotting Oranges](https://leetcode.com/problems/rotting-oranges/) | Graph | 2 | 11-28 B | [multi-source-bfs](solutions/0994-rotting-oranges/multi-source-bfs.py) |
 | 1143 | [Longest Common Subsequence](https://leetcode.com/problems/longest-common-subsequence/) | Dynamic Programming | 2 | 11-17 C, 11-19 A | [dp-2d](solutions/1143-longest-common-subsequence/dp-2d.py) |
-| 1419 | [Minimum Number of Frogs Croaking](https://leetcode.com/problems/minimum-number-of-frogs-croaking/) | String | 1 | 11-29 C | [prefix-counts](solutions/1419-minimum-number-of-frogs-croaking/prefix-counts.py) |
+| 1419 | [Minimum Number of Frogs Croaking](https://leetcode.com/problems/minimum-number-of-frogs-croaking/) | String | 2 | 11-29 C, 12-01 A | [prefix-counts](solutions/1419-minimum-number-of-frogs-croaking/prefix-counts.py) |
