@@ -10,3 +10,11 @@
 - 口诀：头在 front，尾后一格是 (front + count) % k；进队只动尾，出队只动头。
 - 复杂度：每个操作 O(1)（原版 enQueue 扫描 O(k)）/ O(k)。改进：avai → count；rear 可算出；is None。
 - 数据放大：多线程生产者-消费者加锁/条件变量（queue.Queue(maxsize=k)）；单生产单消费可无锁（front/rear 各归一方，留一格空位区分空满）。
+
+## 2026-12-03 · B · 10min（二刷，同日）
+
+- 写入位置 (front + 已用格数) % k 已改对；实现错：`ava`（空位数）只读不写，enQueue 漏 `ava -= 1`，deQueue 漏 `ava += 1` → 队列永远"空"：Front/Rear 恒 -1，每次 enQueue 都覆盖 front 格，永不满。反例 k=3：enQueue(1) → Front() 得 -1。
+- invariant：元素数 = size − ava，占 front 起连续格；rear 和空/满/Front/Rear 都由 ava 推出，所以每次成功进出队都要同步 ava。修改后与 deque 随机对拍 3000 组一致。
+- 口诀：状态变量定义了就要维护，谁改结构谁更新计数。
+- 改进：ava → count；rear 不存，Rear() 算 (front + count − 1) % size；置 None 非必需。复杂度 O(1) / O(k)。
+- 数据放大：多生产者/消费者加锁或 queue.Queue(maxsize=k)；单生产单消费无锁需留一格空位区分空满。
