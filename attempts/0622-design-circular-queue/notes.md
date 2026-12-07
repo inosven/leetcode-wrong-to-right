@@ -18,3 +18,14 @@
 - 口诀：状态变量定义了就要维护，谁改结构谁更新计数。
 - 改进：ava → count；rear 不存，Rear() 算 (front + count − 1) % size；置 None 非必需。复杂度 O(1) / O(k)。
 - 数据放大：多生产者/消费者加锁或 queue.Queue(maxsize=k)；单生产单消费无锁需留一格空位区分空满。
+
+## 2026-12-06 · B · 15min（三刷，两版）
+
+- 设计：rear = 最后一个元素位置 + count，队头由 (rear − count + 1) % size 推出。
+- 第 1 版：
+  - ①（老毛病，同 12-03 第一版①）：Front/Rear 返回下标不是值；`int is not None` 恒真，空队列返回不了 -1。
+  - ②（定义错）：rear 初始 0 却表示"最后一个元素的位置"，先 +1 再写 → 第一个元素落在 1 号格，front 还指 0；self.front 只在 deQueue 算一次，且指向刚删的格（存了不更新）。改：rear 初始 -1（或 k−1），Front 现算 (rear − count + 1) % size，空判断用 count。
+- 第 2 版：enQueue 先写 queue[rear] 再算 rear = (front + count − 1) % size 再 +1（+1 在 % 外）→ k=3：enQueue(1) 后 rear=3，enQueue(2) IndexError。改：先 rear = (front + count) % size，再写入，删 rear += 1。deQueue 的 (rear − count + 1) 公式正确。修改后与 deque 对拍 3000 组一致。
+- 追问：rear 也能 (rear+1)%size？能，但 rear 初始须 -1 / k−1。"先写再挪"也行，但 rear 变成"下一个空位"，初始 0，Rear() 要读 (rear − 1) % size（只改 enQueue 时 Rear 读到 None 返回 -1）。
+- 口诀：先定 rear 指哪儿，再推三件事：初始值、进队顺序、Rear() 读哪格；要么存要么算，别存了不更新。
+- 复杂度：O(1) / O(k)。改进：进队只动尾、出队只动头，各自 +1 取模；或只存 front + count。数据放大：并发时"算位置 + 写入 + count+1"要原子（加锁）。
