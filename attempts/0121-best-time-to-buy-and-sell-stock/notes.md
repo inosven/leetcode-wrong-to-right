@@ -26,3 +26,15 @@
 - 口诀：循环变量是 i，逐个核对下标：`[i-1]` 昨天、`[i]` 今天，出现常数下标要多看一眼。
 - 改进：`dp[i][1]` 单调不减，直接 `return dp[n-1][1]`；压成两个变量 O(1) = min_price + best；未用的 ProcessPoolExecutor import 删掉。
 - 复杂度：O(n) / O(n)。数据放大：分块 (min, max, best)，合并 best = max(左.best, 右.best, 右.max − 左.min)。
+
+## 2026-12-06 · B · 20min（并行版，脱稿重写，计成绩）
+
+- 逐个部件写，每步讲一次：
+  - summarize：思路对（块内 best = 今天价 − 到今天为止最低价）；`for i in len(chunk)` 漏 range、少右括号、返回顺序 (hi, lo, best) 与约定 (lo, hi, best) 不一致。
+  - merge 第 1 版：输入是原始 chunk、在 merge 里调 summarize（主进程重算，池白开）、只返回 best（3 块以上无法连续合并）。第 2 版：`high = min(...)` 应 max，且 `high`/`hi` 名字不一致 NameError。从左往右合并时左边结果的 hi 用不到，min 的 bug 藏住；树形合并 merge(A, merge(B,C))、A=[1],B=[9],C=[2] 暴露（得 1 应 8）。
+  - split 第 1 版：右端点 `2*i*L` 应 `(i+1)*L`、不整除时块长按 workers−1 算错、最后一块 `[:-res]` 切反、n < workers 全是空块。第 2 版：`min(prices, workers)` 应 `min(len(prices), workers)`，其余对（N≤39、w≤9 全测过）。
+- 拼装版（两轮）：`if __name__ = ` 应 `==`；函数放在 class 里却直接调 `split/summarize/merge`（NameError，老毛病，同 11-26 第 1 条）；第二轮加 @staticmethod 但 split 漏了、调用仍没加 `self.`/`Solution.`；`worers` 拼写（11-26 也拼错 `wokers`）；`merged = chunks[0]` 应 `summaries[0]`（块长恰为 3 时不报错、悄悄算错）。修改后与暴力对拍一致（w = 1,2,3,7）。
+- LeetCode 在线环境跑 ProcessPoolExecutor 报 BrokenPipeError（沙箱不让起 resource_tracker 子进程），与代码无关：本地跑，或在线临时换 ThreadPoolExecutor 验逻辑。
+- 追问：@staticmethod = 调用时不自动传 self；`self.f` 和 `Solution.f` 对静态方法是同一个函数；普通方法传给 map 是绑定方法，会把整个 self 也 pickle 过去。
+- 口诀：merge 进出同格式，才能一路合下去；子进程碰数据，主进程只碰摘要。
+- 复杂度：总 O(n)，墙钟约 O(n/w) + w 次 O(1) merge + 传数据开销；切块复制 O(n)。改进：顶层函数比类 + staticmethod 更直接；块长用 ceil 均衡；大数据只传下标区间/共享内存。数据放大：多机 = map(summarize) + reduce(merge)，merge 满足结合律可树形合并。
