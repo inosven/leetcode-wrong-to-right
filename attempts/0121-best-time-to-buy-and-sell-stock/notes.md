@@ -38,3 +38,10 @@
 - 追问：@staticmethod = 调用时不自动传 self；`self.f` 和 `Solution.f` 对静态方法是同一个函数；普通方法传给 map 是绑定方法，会把整个 self 也 pickle 过去。
 - 口诀：merge 进出同格式，才能一路合下去；子进程碰数据，主进程只碰摘要。
 - 复杂度：总 O(n)，墙钟约 O(n/w) + w 次 O(1) merge + 传数据开销；切块复制 O(n)。改进：顶层函数比类 + staticmethod 更直接；块长用 ceil 均衡；大数据只传下标区间/共享内存。数据放大：多机 = map(summarize) + reduce(merge)，merge 满足结合律可树形合并。
+
+## 2026-12-07 · A · 10min（三刷，单机贪心）
+
+- 正确。invariant：`lo` = 到今天为止最低价，`maxprofit` = 到今天为止最大利润；先更新 lo 时最坏是当天买当天卖，利润 0。
+- 手跑：未说明。
+- 复杂度：O(n) / O(n)（`prices[1:]` 复制了一份）。改进：直接 `for price in prices`，空间 O(1)。
+- 数据放大：流式只存两个数；多机每块 (lo, hi, best) 按时间顺序合并。
