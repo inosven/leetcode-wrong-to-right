@@ -22,3 +22,10 @@
 - 口诀：定义"前 i 个"就开 n+1 行、第 i 个数是 nums[i−1]；0/1 背包倒序、完全背包正序——问"要的是上一行还是本行"（64 要本行左格所以正序，416 要上一行左上所以倒序）。
 - 复杂度：二维 O(n·target) / O(n·target)；一维 O(n·target) / O(target)。改进：`for num in nums`；dp[target] 为 True 提前返回；最大数 > target 直接 False。
 - 数据放大：target 很大时用 bitset `bits |= bits << num`（Python 大整数一次处理所有 j）。
+
+## 2026-12-07 · A · 10min（三刷，二维）
+
+- 正确，对拍 4000 组一致。n+1 行、`nums[i-1]`、看上一行都对，前两次的错没再犯。
+- 小隐患（同 12-06）：j 从 1 起，`dp[i][0]`（i ≥ 1）一直是 False，与"前 i 个数能否凑出 j"的定义不符（一个不取就能凑出 0）。[1,2] 的 dp[2][2] 应 True 却是 False。416 碰巧不影响：能平分时总有一半含 nums[0]。改 `range(target+1)`。
+- 手跑：未说明。
+- 复杂度：O(n·target) / O(n·target)。改进：一维倒序 O(target)。
