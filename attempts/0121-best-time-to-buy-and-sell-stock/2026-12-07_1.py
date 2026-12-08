@@ -1,4 +1,6 @@
-# 2026-12-07 | 动态规划 | A | 10min
+# LC 121 Best Time to Buy and Sell Stock
+# https://leetcode.com/problems/best-time-to-buy-and-sell-stock/
+# 日期: 2026-12-07 | 章节: 动态规划 | 结果: A | 用时: 10min（三刷）
 
 class Solution:
     def maxProfit(self, prices: list[int]) -> int:
