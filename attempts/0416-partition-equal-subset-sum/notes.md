@@ -29,3 +29,4 @@
 - 小隐患（同 12-06）：j 从 1 起，`dp[i][0]`（i ≥ 1）一直是 False，与"前 i 个数能否凑出 j"的定义不符（一个不取就能凑出 0）。[1,2] 的 dp[2][2] 应 True 却是 False。416 碰巧不影响：能平分时总有一半含 nums[0]。改 `range(target+1)`。
 - 手跑：未说明。
 - 复杂度：O(n·target) / O(n·target)。改进：一维倒序 O(target)。
+- 一维版（同一次）：倒序写对，12-06 的正序错没再犯。改进：`for num in nums`；dp[target] 为 True 提前返回。
