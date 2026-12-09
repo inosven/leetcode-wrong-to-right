@@ -1,6 +1,6 @@
-# LC 772 Basic Calculator III（227/772 共用）
+# LC 772 Basic Calculator III（224/772 共用）
 # https://leetcode.com/problems/basic-calculator-iii/
-# 日期: 2026-12-08 | 章节: 栈与队列 | 结果: A | 用时: 0（时间记在 227）
+# 日期: 2026-12-08 | 章节: 栈与队列 | 结果: A | 用时: 0（时间记在 224）
 
 class Solution:
     def calculate(self, s: str) -> int:

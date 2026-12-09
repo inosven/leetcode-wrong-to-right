@@ -1,5 +1,5 @@
-# LC 227 Basic Calculator II（227/772 共用）
-# https://leetcode.com/problems/basic-calculator-ii/
+# LC 224 Basic Calculator（224/772 共用）
+# https://leetcode.com/problems/basic-calculator/
 # 日期: 2026-12-08 | 章节: 栈与队列 | 结果: A | 用时: 15min（复习）
 
 class Solution:
