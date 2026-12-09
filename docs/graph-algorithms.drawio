@@ -49,7 +49,7 @@
         <mxCell id="dij" value="&lt;b&gt;边权非负 → Dijkstra&lt;/b&gt;&lt;br&gt;堆优化；本质贪心：出堆即确定，不再改&lt;br&gt;O(E log E) = O(E log V)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=8;" vertex="1" parent="1">
           <mxGeometry x="620" y="360" width="280" height="70" as="geometry" />
         </mxCell>
-        <mxCell id="bf" value="&lt;b&gt;有负权边 → Bellman-Ford&lt;/b&gt;&lt;br&gt;所有边松弛 n−1 轮；本质暴力&lt;br&gt;第 n 轮还能松弛 ⇒ 有负环&lt;br&gt;队列优化 = SPFA（只松弛刚变小的点）&lt;br&gt;O(V · E)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=8;" vertex="1" parent="1">
+        <mxCell id="bf" value="&lt;b&gt;有负权边 → Bellman-Ford&lt;/b&gt;&lt;br&gt;所有边松弛 n−1 轮；本质 DP（第 i 轮 = 最多 i 条边）&lt;br&gt;第 n 轮还能松弛 ⇒ 有负环&lt;br&gt;队列优化 = SPFA（只松弛刚变小的点）&lt;br&gt;O(V · E)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=8;" vertex="1" parent="1">
           <mxGeometry x="620" y="450" width="280" height="100" as="geometry" />
         </mxCell>
         <mxCell id="bfk" value="&lt;b&gt;限制最多 k 条边（LC 787）&lt;/b&gt;&lt;br&gt;Bellman-Ford 只跑 k+1 轮，&lt;br&gt;每轮用上一轮的副本松弛（不能用 SPFA）" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=8;" vertex="1" parent="1">
