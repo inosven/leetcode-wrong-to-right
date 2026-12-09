@@ -45,3 +45,17 @@
 - 手跑：未说明。
 - 复杂度：O(n) / O(n)（`prices[1:]` 复制了一份）。改进：直接 `for price in prices`，空间 O(1)。
 - 数据放大：流式只存两个数；多机每块 (lo, hi, best) 按时间顺序合并。
+
+## 2026-12-09 · B · 15min（并行版，脱稿重写，LC 上写无法运行）
+
+- 思路和 merge（含跨块 `right_hi - left_lo`）都对；全是实现错，按执行顺序：
+  1. `main()` 无参数却用 `prices`（NameError）。
+  2. `split(prices, wokers=2)` 拼写 → unexpected keyword；`max_workers=wokers` 未定义。`wokers` 11-26 也拼错过。
+  3. summary 里 `min(prices, lo)` / `max(hi, prices)` 应为 `price`（变量名混淆，老毛病）→ list 与 float 比较 TypeError。
+  4. `results[0]`：`executor.map` 返回迭代器，不可下标 → 要 `list(...)`。**自评唯一真不会的点。**
+  5. `return merged` 应 `merged[2]`；缺 `if __name__ == "__main__":`（macOS spawn）。
+- max_workers 用 `len(price_lst)`：split 内部调小的 workers 不会传回 main。
+- 修改后与暴力对拍 200 组（n 1–12，w 1–5）一致。
+- 手跑：未手跑（LC 环境跑不了）；Quan 说能跑的环境下这些小错自己能看出来。
+- 口诀：循环里用单数，循环外用复数；map 要包 list。
+- 复杂度：总 O(n)，墙钟约 O(n/k + k)；切块 + pickle 空间 O(n)。改进：best 初值 0、空数组先 return 0、小数据不值得开进程。数据放大：10^10 分片在多机，各机原地算 (lo, hi, best) 只回传 3 个数，按分片顺序或树形 reduce。
