@@ -53,4 +53,4 @@
 | 994 | [Rotting Oranges](https://leetcode.com/problems/rotting-oranges/) | 图论 | 4 | 11-28 B, 12-07 B, 12-08 A | [multi-source-bfs](solutions/0994-rotting-oranges/multi-source-bfs.py) |
 | 1143 | [Longest Common Subsequence](https://leetcode.com/problems/longest-common-subsequence/) | 动态规划 | 2 | 11-17 C, 11-19 A | [dp-2d](solutions/1143-longest-common-subsequence/dp-2d.py) |
 | 1419 | [Minimum Number of Frogs Croaking](https://leetcode.com/problems/minimum-number-of-frogs-croaking/) | 字符串 | 2 | 11-29 C, 12-01 A | [prefix-counts](solutions/1419-minimum-number-of-frogs-croaking/prefix-counts.py) |
-| – | [Formula Numbers](attempts/formula-numbers/notes.md) | 栈与队列 | 1 | 12-08 C | [recursion-two-stack](solutions/formula-numbers/recursion-two-stack.py) |
+| – | [Formula Numbers](attempts/formula-numbers/notes.md) | 栈与队列 | 2 | 12-08 C · 12-09 B | [recursion-two-stack](solutions/formula-numbers/recursion-two-stack.py) |
