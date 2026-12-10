@@ -29,3 +29,16 @@
 - 追问：rear 也能 (rear+1)%size？能，但 rear 初始须 -1 / k−1。"先写再挪"也行，但 rear 变成"下一个空位"，初始 0，Rear() 要读 (rear − 1) % size（只改 enQueue 时 Rear 读到 None 返回 -1）。
 - 口诀：先定 rear 指哪儿，再推三件事：初始值、进队顺序、Rear() 读哪格；要么存要么算，别存了不更新。
 - 复杂度：O(1) / O(k)。改进：进队只动尾、出队只动头，各自 +1 取模；或只存 front + count。数据放大：并发时"算位置 + 写入 + count+1"要原子（加锁）。
+
+## 2026-12-09 · B · 10min（四刷，两版）
+
+- 第 1 版：
+  - ①（第一个出错点，定义错，同 12-06 追问）：`rear = -1`（最后一个元素）却"先写再挪"（下一个空位）。k=3 enQueue(1) 写进 q[-1] 即 2 号格，Front() 读 q[0] 得 -1。负下标不报错，藏得深。
+  - ② enQueue 成功分支 `return False`（12-03 第二版也是成功分支返回值出错）。
+  - ③ Front/Rear 用 `if self.q[...]` 判空，值 0 返回 -1 → 用 count。
+- 第 2 版：改成 rear = 下一个空位（初始 0、先写再挪、count 判空），只剩 `Rear()` 读 `q[rear]`（是空位）→ 应 `q[(rear - 1) % size]`。k=3 enQueue(1) 后 Rear() 得 None。
+- 两种定义改后都与 deque 对拍 3000 组（含值 0）一致。
+- 手跑：没手跑。
+- 对照：rear 指最后一个元素 → 初始 -1、先挪再写、读 q[rear]；rear 指下一个空位 → 初始 0、先写再挪、读 q[(rear-1)%size]。
+- 口诀：先定 rear 指哪儿，再推三件事；rear 是空位，就读它前一格；判空满看 count 不看格子。
+- 复杂度：O(1) / O(k)。改进：rear 不存，Rear() 现算 (front + count - 1) % size；deQueue 置 None 非必需。数据放大：并发时"挪 rear + 写 + count+1"要原子，或 queue.Queue(maxsize=k)。
