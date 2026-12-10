@@ -1,0 +1,19 @@
+# LC 146 LRU Cache
+
+## 2026-12-09 · C · 15min（新题，first）
+
+- 口述：知道"像 queue 但要用链表"，其余说不出 → 讲解后按骨架写。没思路的点：为什么 queue 不行（中间元素挪到头 O(n)）、还要 dict 定位节点、为什么双向、节点里存 key、dummy head/tail。
+- 追问（概念）：head/tail 是 dummy，"插到 head 后面" = 第一个真实节点；cache 是 key → Node（不是 val）；key 是调用方定的名字（URL、用户 id），不是节点编号；remove 是从链表摘下不是销毁对象，变量还指着它就不会丢。
+- helper 第 1 版：remove 只改 prev.next，漏 nxt.prev（反例 head⇄A⇄B⇄tail 先删 A 再删 B，B 还挂着）；add_front 用 while 沿 prev 找 head（cur 走到 None）、`.nxt` 拼错、只接 2 根（要 4 根）。
+- get/put 第 1 版：
+  1. 第一个出错点：put 里 `cache[key] = value` 漏 self. 且存的是 value 不是节点。
+  2. dict 先写再判容量 → 差 1：容量 2，put(1)、put(2) 就淘汰了 1，get(1) 得 -1。
+  3. 没处理 key 已存在 → 同 key 两个节点。
+  4. get 先 add_front 再 remove → 把刚插的新位置摘掉，节点脱链但还在 dict。
+  5. `remove(...)` 漏 self.
+- 最后一版：只剩 add_front 里 `node.prev = self.head.next` 应 `self.head`。最短反例（对拍找的）容量 1：put(3,3)、put(3,4)、put(1,4) → n3.prev 指 tail，remove 后 tail.prev = tail，淘汰时 pop(哨兵 key 0) KeyError。
+- 改后与 OrderedDict 对拍 3000 组一致。
+- 手跑：没手跑。
+- signal：O(1) 按 key 查 + O(1) 维护使用顺序 → dict(key → Node) + 双向链表 + 两个哨兵。
+- 口诀：dict 管查找，双链表管顺序；节点存 key，淘汰才删得掉 dict；挪节点先摘后插；插在 A、B 之间，prev 是 A、next 是 B。
+- 复杂度：O(1) / O(capacity)。数据放大：多线程加锁（整把锁或分段）；分布式按 key 哈希分片，每片独立 LRU（近似全局 LRU）。

@@ -26,6 +26,7 @@ Result: A = solved independently · B = right idea, but with bugs · C = no idea
 | 137 | [Single Number II](https://leetcode.com/problems/single-number-ii/) | Bit Manipulation | 3 | 11-30 C, 12-02 C, 12-02 B | [bit-count-mod3](solutions/0137-single-number-ii/bit-count-mod3.py) |
 | 142 | [Linked List Cycle II](https://leetcode.com/problems/linked-list-cycle-ii/) | Linked List | 3 | 11-17 B, 11-23 B, 12-07 B | [floyd-fast-slow](solutions/0142-linked-list-cycle-ii/floyd-fast-slow.py) |
 | 143 | [Reorder List](https://leetcode.com/problems/reorder-list/) | Linked List | 4 | 11-23 C, 11-24 A | [array-two-pointers](solutions/0143-reorder-list/array-two-pointers.py), [reverse-second-half](solutions/0143-reorder-list/reverse-second-half.py) |
+| 146 | [LRU Cache](https://leetcode.com/problems/lru-cache/) | Design | 1 | 12-09 C | [hashmap-doubly-linked-list](solutions/0146-lru-cache/hashmap-doubly-linked-list.py) |
 | 149 | [Max Points on a Line](https://leetcode.com/problems/max-points-on-a-line/) | Hash Table | 2 | 11-30 B, 12-07 B | [anchor-slope-gcd](solutions/0149-max-points-on-a-line/anchor-slope-gcd.py) |
 | 150 | [Evaluate Reverse Polish Notation](https://leetcode.com/problems/evaluate-reverse-polish-notation/) | Stack & Queue | 3 | 11-14 B, 11-19 B, 12-09 B | [stack](solutions/0150-evaluate-reverse-polish-notation/stack.py) |
 | 151 | [Reverse Words in a String](https://leetcode.com/problems/reverse-words-in-a-string/) | String | 2 | 11-19 B, 11-21 B | [reverse-twice](solutions/0151-reverse-words-in-a-string/reverse-twice.py) |
