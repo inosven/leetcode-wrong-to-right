@@ -12,3 +12,13 @@
 - 复杂度：Dijkstra 堆 O(E log E) / O(n+E)；数组版 O(n²)；Bellman-Ford O(n·E)；SPFA 最坏 O(n·E)。
 - 口诀：入堆是报价，出堆是拍板；挑的是全局前线的最小，不是当前点邻居的最小。
 - 数据放大：图放不下一台机器 → 按点分片，每轮各片松弛、交换边界 dist，直到不变（Pregel / Bellman-Ford 风格），放弃 Dijkstra 的全局顺序。
+
+## 2026-12-09 · B · 15min（二刷）
+
+- Dijkstra 骨架全对（堆、弹出跳过、松弛、取 max）。两处实现错，都是变量名混淆：
+  1. 第一个出错点：建图 `graph[ui].append((wi, ui))` 应 `vi` → 边全指回自己，n>1 一律 -1。反例 `[[1,2,1]], n=2, k=1` 得 -1（应 1）。
+  2. `visited[node] = False` 应 `True` → 跳过永不触发；严格 `<` + 非负权所以结果仍对，但旧条目重扫邻居，复杂度退化。
+- 只改 1 / 两处都改，均与 Bellman-Ford 对拍 3000 组一致。
+- 手跑：没手跑。一条边的例子手跑就能抓到 bug 1。
+- 口诀：建图那一行对着题目读一遍——"从 u 到 v"，存的是 v。
+- 复杂度：O(E log E) / O(n + E)。改进：用 `if val > minDist[node]: continue` 代替 visited；`for ui, vi, wi in times`。数据放大：只求单终点时弹出即 return。
