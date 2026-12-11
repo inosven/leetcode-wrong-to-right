@@ -17,3 +17,15 @@
 - signal：O(1) 按 key 查 + O(1) 维护使用顺序 → dict(key → Node) + 双向链表 + 两个哨兵。
 - 口诀：dict 管查找，双链表管顺序；节点存 key，淘汰才删得掉 dict；挪节点先摘后插；插在 A、B 之间，prev 是 A、next 是 B。
 - 复杂度：O(1) / O(capacity)。数据放大：多线程加锁（整把锁或分段）；分布式按 key 哈希分片，每片独立 LRU（近似全局 LRU）。
+
+## 2026-12-10 · B · 15min（二刷）
+
+- 结构全对：dict + 双向链表 + 哨兵、先摘后加、已存在 key 单独处理、add_at_front 4 根指针对。
+- 第 1 版三类漏写：
+  1. 第一个出错点：`__init__` 哨兵没互连 → 首次 put 时 head.next 是 None，AttributeError。
+  2. 漏 `self.` ×3（get/put 里 `cache[key]`、淘汰 `remove(prevtail)`）。12-09 也漏过，第二次。
+  3. 增删没同步 dict：新增没写 `self.cache[key] = node`，淘汰没 `self.cache.pop(prevtail.key)` → put(1,1) 后 get(1) 得 -1，且永不淘汰。正是 12-09 最后讨论的"增删两边一起改"。
+- 第 2 版正确（对拍 3000 组）。
+- 手跑：没手跑（"面向对象太难手跑"）。
+- 口诀：哨兵建完先互连；新增、淘汰各写两行（一行链表、一行 dict）。
+- 30 秒检查：搜 `cache[` / `remove(` 前有没有 `self.`；put 里"增""删"各有没有两行。
