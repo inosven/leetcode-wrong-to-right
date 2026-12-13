@@ -59,3 +59,15 @@
 - 手跑：未手跑（LC 环境跑不了）；Quan 说能跑的环境下这些小错自己能看出来。
 - 口诀：循环里用单数，循环外用复数；map 要包 list。
 - 复杂度：总 O(n)，墙钟约 O(n/k + k)；切块 + pickle 空间 O(n)。改进：best 初值 0、空数组先 return 0、小数据不值得开进程。数据放大：10^10 分片在多机，各机原地算 (lo, hi, best) 只回传 3 个数，按分片顺序或树形 reduce。
+
+## 2026-12-13 · B · 15min（并行版，第一档复习；Quan 自评 A）
+
+- 没先做 3 分钟口述（第一档要求）。
+- 逻辑全对（summary、merge 三项、chunking、`list(map)` 记住了）。实现错 ×3：
+  1. 函数放在 class 里（无 self / staticmethod）却直接调用 → NameError。**与 12-06 拼装版同一个错。**
+  2. merge 里粘进了 summary 的 `best = max(best, price - low)` → UnboundLocalError。
+  3. `chunking(prices)` 少传 workers。
+- 改后（函数挪到顶层）与暴力对拍 150 组一致。
+- 追问：为什么必须要块内 best？时间顺序：low/high 不记先后。反例 ① 左 [1,10]、右 [0,5]，跨块只能算 5−1=4，真答案 9 在左块内；② 左 [10,1] 的 high−low=9 是时间倒流。能不能用 stack 少一个数？不能：三个数各管一种交易，stack 要回传 O(块长)；从左往右合并时 merged 的 high 可不算，但块摘要仍需三个数，树形合并需要 high。
+- 手跑：是，但在提交之后才写（[3,8]→(3,8,5)，[1,5]→(1,5,4)，merge→5，正确）。
+- 口诀：class 里的函数要么 self. 要么挪出去；粘过来的行删干净再交；min/max 不记顺序，best 才记顺序。
