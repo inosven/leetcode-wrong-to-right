@@ -22,3 +22,15 @@
 - 手跑：没手跑。一条边的例子手跑就能抓到 bug 1。
 - 口诀：建图那一行对着题目读一遍——"从 u 到 v"，存的是 v。
 - 复杂度：O(E log E) / O(n + E)。改进：用 `if val > minDist[node]: continue` 代替 visited；`for ui, vi, wi in times`。数据放大：只求单终点时弹出即 return。
+
+## 2026-12-13 · B · 15min（三刷）
+
+- 骨架（建图方向、堆、松弛）对；12-09 的 ui/vi、visited 写反没再犯。实现错 ×4：
+  1. 第一个出错点：`graph = [] * (n+1)` 还是 `[]` → IndexError（可变对象初始化，老毛病）。
+  2. `minDist = [0] * (n+1)` 应 INF（定义了 INF 没用）→ 永不松弛，返回 0。
+  3. `while heapq:`（模块，恒真）应 `while heap:` → 空堆 heappop IndexError（变量名混淆）。
+  4. 不可达没返回 -1。
+- 弹出没跳过旧条目（对但慢）。改后（含 `if weight > minDist[node]: continue`）与 Bellman-Ford 对拍 3000 组一致。
+- 追问：这是 Dijkstra（堆）；换 deque 是 SPFA。visited 只有 Dijkstra 能用（永久确定）；Bellman-Ford 不用，SPFA 的 in_queue 只是"现在在队里"、可反复进出（负权例 1→2 w2、1→3 w3、3→2 w−2）。
+- 手跑：否（说手跑了，没写出变量值；最小输入 [[1,2,1]] 第一步就能抓到 ①②）。
+- 口诀：dist 初始 INF 只有起点 0；二维列表用推导式；循环写变量 heap 不是模块 heapq。
