@@ -30,3 +30,18 @@
 - 改后与暴力对拍 3000 组一致。
 - 手跑：否。
 - 口诀：循环里算新值用新名字，别覆盖循环外的状态；网格题逐个核对 r 配 dr、c 配 dc。
+
+## 2026-12-14 · B · 15min（三刷，改了多轮）
+
+- 想写 Dijkstra，第 1 版写成了 Prim 堆（push 单条边权）+ 全局 max：
+  1. 全局 `max_effort` 在 push 阶段（遍历邻居时）更新 → 没走过的边也算进答案。[[1,10],[2,3]] 得 9（应 1）。
+  2. 没 abs → [[5,1]] 得 0（应 4）。
+- 中间版：max 挪到 pop 后对了，但先 `visited = True` 再 `if visited: continue` → 永远 continue；后来顺序改对，又留着循环前 `visited[0][0] = True` → 起点被跳过，返回 None。visited 时机混用（BFS 的 push 时标 + Dijkstra 的 pop 时查）。
+- Quan 的疑问："这题像带回溯，但我每步是贪心的" → heap 本身就是回溯：push 只是看到，pop 才是选中，可以跳到任意分支的边界。pop 顺序是区域扩张顺序不是路径；要路径就 pop 时记 parent 再倒推。
+- 最终版：Dijkstra，push `max(cur_eff, 这一步)`，while 条件"终点成堆顶就停"，返回 heap[0][0]。与 Prim 版随机对拍 5000 组一致。
+- heap[0][0] 什么时候是答案：heap 里存路径值（Dijkstra）时是；存单边权（Prim）时不是。
+- Prim vs Dijkstra 只差一行：push 时带不带 cur（路径值 vs 这一步）。1631 是瓶颈路径，MST 上的路径恰好最优，所以 Prim + 全局 max 也对；743 求和 Prim 就错。
+- 手跑：是（给了两个小输入后照着走；print 出了 pop 顺序）。
+- 口诀：全局 max 在 pop 时更新，路径 max 跟着元素 push 时传；visited 只有一个时机，选一个贯彻到底；push 带不带 cur 是 Dijkstra 和 Prim 的分界。
+- 复杂度：O(RC log RC) / O(RC)。改进：常规写法 pop 后判终点 return；dist 剪枝少 push。
+- 数据放大：二分答案 + BFS（省内存）；或边排序 + union-find 加到起终点连通。
