@@ -57,3 +57,4 @@ Result: A = solved independently · B = right idea, but with bugs · C = no idea
 | 1419 | [Minimum Number of Frogs Croaking](https://leetcode.com/problems/minimum-number-of-frogs-croaking/) | String | 2 | 11-29 C, 12-01 A | [prefix-counts](solutions/1419-minimum-number-of-frogs-croaking/prefix-counts.py) |
 | 1631 | [Path With Minimum Effort](https://leetcode.com/problems/path-with-minimum-effort/) | Graph | 2 | 12-09 B, 12-13 B | [dijkstra-minimax](solutions/1631-path-with-minimum-effort/dijkstra-minimax.py), [prim](solutions/1631-path-with-minimum-effort/prim.py) |
 | – | [Formula Numbers](attempts/formula-numbers/notes.md) | Stack & Queue | 3 | 12-08 C · 12-09 B · 12-13 B | [recursion-two-stack](solutions/formula-numbers/recursion-two-stack.py) |
+| – | [Linear Four Numbers](attempts/linear-four-numbers/notes.md) | Hash Table | 1 | 12-14 B | [hashmap-pair-products](solutions/linear-four-numbers/hashmap-pair-products.py) |

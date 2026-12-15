@@ -57,3 +57,4 @@
 | 1419 | [Minimum Number of Frogs Croaking](https://leetcode.com/problems/minimum-number-of-frogs-croaking/) | 字符串 | 2 | 11-29 C, 12-01 A | [prefix-counts](solutions/1419-minimum-number-of-frogs-croaking/prefix-counts.py) |
 | 1631 | [Path With Minimum Effort](https://leetcode.com/problems/path-with-minimum-effort/) | 图论 | 2 | 12-09 B, 12-13 B | [dijkstra-minimax](solutions/1631-path-with-minimum-effort/dijkstra-minimax.py), [prim](solutions/1631-path-with-minimum-effort/prim.py) |
 | – | [Formula Numbers](attempts/formula-numbers/notes.md) | 栈与队列 | 3 | 12-08 C · 12-09 B · 12-13 B | [recursion-two-stack](solutions/formula-numbers/recursion-two-stack.py) |
+| – | [Linear Four Numbers](attempts/linear-four-numbers/notes.md) | 哈希表 | 1 | 12-14 B | [hashmap-pair-products](solutions/linear-four-numbers/hashmap-pair-products.py) |
