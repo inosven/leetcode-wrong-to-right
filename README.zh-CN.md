@@ -15,7 +15,7 @@
 | 40 | [Combination Sum II](https://leetcode.com/problems/combination-sum-ii/) | 回溯 | 1 | 11-19 A | [backtracking](solutions/0040-combination-sum-ii/backtracking.py) |
 | 42 | [Trapping Rain Water](https://leetcode.com/problems/trapping-rain-water/) | 单调栈 | 4 | 11-24 B, 11-24 C, 12-02 B, 12-02 B | [monotonic-stack](solutions/0042-trapping-rain-water/monotonic-stack.py), [two-pointers](solutions/0042-trapping-rain-water/two-pointers.py) |
 | 53 | [Maximum Subarray](https://leetcode.com/problems/maximum-subarray/) | 动态规划 | 3 | 11-30 B, 12-02 B, 12-02 A | [dp](solutions/0053-maximum-subarray/dp.py), [kadane](solutions/0053-maximum-subarray/kadane.py) |
-| 56 | [Merge Intervals](https://leetcode.com/problems/merge-intervals/) | 贪心 | 1 | 12-13 B | [sort-sweep](solutions/0056-merge-intervals/sort-sweep.py) |
+| 56 | [Merge Intervals](https://leetcode.com/problems/merge-intervals/) | 贪心 | 2 | 12-13 B, 12-16 A | [sort-sweep](solutions/0056-merge-intervals/sort-sweep.py) |
 | 59 | [Spiral Matrix II](https://leetcode.com/problems/spiral-matrix-ii/) | 数组 | 1 | 11-17 A | [shrink-boundaries](solutions/0059-spiral-matrix-ii/shrink-boundaries.py) |
 | 64 | [Minimum Path Sum](https://leetcode.com/problems/minimum-path-sum/) | 动态规划 | 2 | 12-06 B, 12-14 A | [dp-2d](solutions/0064-minimum-path-sum/dp-2d.py), [dp-1d](solutions/0064-minimum-path-sum/dp-1d.py) |
 | 84 | [Largest Rectangle in Histogram](https://leetcode.com/problems/largest-rectangle-in-histogram/) | 单调栈 | 3 | 11-24 C, 12-03 B | [monotonic-stack](solutions/0084-largest-rectangle-in-histogram/monotonic-stack.py) |
