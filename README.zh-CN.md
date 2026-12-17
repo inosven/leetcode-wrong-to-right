@@ -56,7 +56,7 @@
 | 1049 | [Last Stone Weight II](https://leetcode.com/problems/last-stone-weight-ii/) | 动态规划 | 2 | 12-15 C, 12-16 A | [knapsack-1d](solutions/1049-last-stone-weight-ii/knapsack-1d.py) |
 | 1143 | [Longest Common Subsequence](https://leetcode.com/problems/longest-common-subsequence/) | 动态规划 | 2 | 11-17 C, 11-19 A | [dp-2d](solutions/1143-longest-common-subsequence/dp-2d.py) |
 | 1419 | [Minimum Number of Frogs Croaking](https://leetcode.com/problems/minimum-number-of-frogs-croaking/) | 字符串 | 3 | 11-29 C, 12-01 A, 12-15 A | [prefix-counts](solutions/1419-minimum-number-of-frogs-croaking/prefix-counts.py) |
-| 1631 | [Path With Minimum Effort](https://leetcode.com/problems/path-with-minimum-effort/) | 图论 | 3 | 12-09 B, 12-13 B, 12-14 B | [dijkstra-minimax](solutions/1631-path-with-minimum-effort/dijkstra-minimax.py), [prim](solutions/1631-path-with-minimum-effort/prim.py) |
+| 1631 | [Path With Minimum Effort](https://leetcode.com/problems/path-with-minimum-effort/) | 图论 | 4 | 12-09 B, 12-13 B, 12-14 B, 12-16 B | [dijkstra-minimax](solutions/1631-path-with-minimum-effort/dijkstra-minimax.py), [prim](solutions/1631-path-with-minimum-effort/prim.py) |
 | – | [Formula Numbers](attempts/formula-numbers/notes.md) | 栈与队列 | 3 | 12-08 C · 12-09 B · 12-13 B | [recursion-two-stack](solutions/formula-numbers/recursion-two-stack.py) |
 | – | [Ice Cream Truck](attempts/ice-cream-truck/notes.md) | 图论 | 1 | 12-16 C | [bfs-earliest-arrival](solutions/ice-cream-truck/bfs-earliest-arrival.py) |
 | – | [Linear Four Numbers](attempts/linear-four-numbers/notes.md) | 哈希表 | 1 | 12-14 B | [hashmap-pair-products](solutions/linear-four-numbers/hashmap-pair-products.py) |

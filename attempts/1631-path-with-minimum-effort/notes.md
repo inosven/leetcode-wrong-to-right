@@ -45,3 +45,13 @@
 - 口诀：全局 max 在 pop 时更新，路径 max 跟着元素 push 时传；visited 只有一个时机，选一个贯彻到底；push 带不带 cur 是 Dijkstra 和 Prim 的分界。
 - 复杂度：O(RC log RC) / O(RC)。改进：常规写法 pop 后判终点 return；dist 剪枝少 push。
 - 数据放大：二分答案 + BFS（省内存）；或边排序 + union-find 加到起终点连通。
+
+## 2026-12-16 · B · 15min（四刷）
+
+- v1：Prim 堆（push 单步边权）却 `return eff` → 返回最后一步边权。`[[1,10,11]]` 得 1（应 9）。`maxeff` 在 push 时更新但没用上。
+- 手跑：是，纸上 `[[1,10],[2,3]]`（碰巧对，返回 1）每步 pop/push 与代码一致；第二个 `[[1,10,11]]` 自己发现应返回路径最大而不是 eff —— 手跑起作用。
+- Quan 先提 `return maxeff`：但 maxeff 在 push 时更新，`[[1,10],[2,3]]` 会得 9（12-14 同一 bug）。
+- v2（Quan 自己的改法）：maxeff 挪到 pop 后更新 → Prim + 全局 max，正确（与 Dijkstra 对拍 2 万组）。小问题：更新写在 `if visited: continue` 前，过期元素也参与（不影响：过期元素 pop 时是堆最小，下一个真选中的边不比它小）；语义上放 continue 后。
+- 口诀：push 带不带 eff 是 Dijkstra 和 Prim 的分界；全局 max 只在 pop（选中）时更新。
+- 复杂度：O(RC log RC) / O(RC)。面试优先 Dijkstra（push `max(eff, step)`），通用；Prim + max 只对瓶颈题成立。
+- 数据放大：二分答案 + BFS 位图；或边排序 + union-find 到起终点连通。
