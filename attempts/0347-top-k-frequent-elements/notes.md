@@ -18,3 +18,12 @@
 - 追问：大顶堆可以，存 (-count, num)，heapify 后弹 k 次，O(m + k log m)；小顶堆只留 k 个，O(m log k)，堆空间 O(k)。桶排序（下标 = 频次）O(n) / O(n)。
 - 复杂度：O(n) / O(n)（排序的是不同频次，最多约 √(2n) 种）。改进：while 和 heap 多余。
 - 数据放大：各机 Counter 相加，最后取一次 top k，不能每台先取 top k。
+
+## 2026-12-15 · A · 15min（三刷，大顶堆）
+
+- 全对：Counter + push (-count, num)，弹 k 次。
+- 手跑：是，纸上 [1,1,1,2,2,3], k=2：每行写 pop 后的 heap、num、ans，写到 i=2 时 `i < k` 不成立 → return [1,2]（12-07 漏的"break 后下一行去哪"这次补上）。
+- invariant：按 -count 的小顶堆，堆顶永远是频次最高的。
+- 复杂度：O(n + m log m) / O(m)（m = 不同数个数）。
+- 改进：`for _ in range(k)`；先建 list 再 heapify O(m)；小顶堆留 k 个 O(m log k)；桶排序 O(n)；`most_common(k)`。
+- 数据放大：各机 Counter 相加后再取一次 top k，不能各自先取 top k。
