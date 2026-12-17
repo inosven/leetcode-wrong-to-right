@@ -42,3 +42,14 @@
 - 对照：rear 指最后一个元素 → 初始 -1、先挪再写、读 q[rear]；rear 指下一个空位 → 初始 0、先写再挪、读 q[(rear-1)%size]。
 - 口诀：先定 rear 指哪儿，再推三件事；rear 是空位，就读它前一格；判空满看 count 不看格子。
 - 复杂度：O(1) / O(k)。改进：rear 不存，Rear() 现算 (front + count - 1) % size；deQueue 置 None 非必需。数据放大：并发时"挪 rear + 写 + count+1"要原子，或 queue.Queue(maxsize=k)。
+
+## 2026-12-16 · B · 15min（覆盖式变体：满了挤掉最旧的）
+
+- 先问：满了加元素 front 怎么变？—— 622 原题拒绝（return False，都不动）；覆盖式 front 被 rear 推着走一格。
+- v1 定义错：rear 含义不一致。初始化 `rear = -1`（指最后一个元素），未满分支没挪 rear 一直写 `q[-1]`；满分支先写再挪（"指下一个空位"的写法，会覆盖最新元素而不是最旧的）。运行输出：加 1,2,3 后 `[None, None, 3]`，Front=-1。
+- v2：两个分支都先挪再写 → 正确（加 4 后 [4,2,3]，Front 2、Rear 4；deQueue 后 3/4）。
+- 运行：是（OOD，贴了三行 print 输出）。
+- Quan 问"622 原题为啥不能覆盖，题里没写"：看返回值（"return true if successful" → 能失败，只能是满）和例子（enQueue(4) → false，Rear 仍 3）。面试先问拒绝还是覆盖。
+- 口诀：rear 指"最后一个"就先挪再写（初值 -1），指"空位"就先写再挪（初值 0）；选一种贯彻所有分支。
+- 改进：elif → else；挪 rear + 写入提到 if 外；Front/Rear 用 isEmpty() 判空，不靠 `!= None`。
+- 复杂度：O(1) / O(k)。数据放大：多线程加锁；单生产者单消费者可无锁（front 只消费者改、rear 只生产者改）。
