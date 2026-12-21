@@ -62,4 +62,4 @@
 | – | [Formula Numbers](attempts/formula-numbers/notes.md) | 栈与队列 | 3 | 12-08 C · 12-09 B · 12-13 B | [recursion-two-stack](solutions/formula-numbers/recursion-two-stack.py) |
 | – | [Ice Cream Truck](attempts/ice-cream-truck/notes.md) | 图论 | 1 | 12-16 C | [bfs-earliest-arrival](solutions/ice-cream-truck/bfs-earliest-arrival.py) |
 | – | [Linear Four Numbers](attempts/linear-four-numbers/notes.md) | 哈希表 | 2 | 12-14 B, 12-20 B | [hashmap-pair-products](solutions/linear-four-numbers/hashmap-pair-products.py), [plain-dict](solutions/linear-four-numbers/plain-dict.py) |
-| – | [Nickname Grouping](attempts/nickname-grouping/notes.md) | 贪心 | 2 | 12-15 C, 12-16 B | [counts-deal](solutions/nickname-grouping/counts-deal.py), [heap-most-first](solutions/nickname-grouping/heap-most-first.py) |
+| – | [Nickname Grouping](attempts/nickname-grouping/notes.md) | 贪心 | 3 | 12-15 C, 12-16 B, 12-20 B | [counts-deal](solutions/nickname-grouping/counts-deal.py), [heap-most-first](solutions/nickname-grouping/heap-most-first.py) |
