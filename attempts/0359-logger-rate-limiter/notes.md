@@ -1,0 +1,17 @@
+# LC 359 Logger Rate Limiter（会员题，题面由 lc教练给出）
+
+## 2026-12-21 · B · 10min（新题；12-21 清单第 1 题，原排 12-22，提前）
+
+- 口述：打字，和第一版代码一起交的。dict 存 message → 上次打印时间；O(1)；空间 O(不同 message 的个数)。边界没说。
+- 第一版：`__init__(self, timestamp, message)` 多了参数；首次出现的分支没有 return。要求手跑后自己改掉了。
+- 第二版（手跑的这版）仍有三处跑不起来：
+  1. `-> bool：` 用了全角冒号，SyntaxError。
+  2. 方法少了 `self`，调用时 TypeError。
+  3. `if message not in self.cache`，`__init__` 里只建了 `self.latesttime`（改名改了一半），AttributeError。
+- 判断条件 `timestamp - last < 10` 写对了（t=10 → False，t=11 → True）。只有返回 True 时才更新时间，写对了。
+- 手跑：是，但从"查 dict"那一步开始跑的，没从 `logger.shouldPrintMessage(1, "foo")` 这一行开始，所以三处都没碰到。
+- 口诀：手跑从调用那一行开始；方法定义先看 self、名字是不是 `__init__` 里建的那个、冒号是不是半角。
+- Quan：太简单，有环境运行肯定做对。面试白板没有运行环境，这三处正是会被直接看出来的。
+- 复杂度：O(1) / O(不同 message 的个数)。
+- 改进：用了 `in` 判断就不需要 defaultdict；两个分支可以合成一个 if。
+- 数据放大：deque 存最近 10 秒内成功打印的 (t, msg)，加一个 set；每次先从队首弹出 ≥ 10 秒的，内存只和 10 秒内的 message 数量有关（solutions/queue-set-bounded-memory.py，与 dict 版随机对拍 3000 组一致）。多台机器时按 hash(message) 分片。
