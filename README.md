@@ -61,5 +61,5 @@ Result: A = solved independently · B = right idea, but with bugs · C = no idea
 | 1631 | [Path With Minimum Effort](https://leetcode.com/problems/path-with-minimum-effort/) | Graph | 4 | 12-09 B, 12-13 B, 12-14 B, 12-16 B | [dijkstra-minimax](solutions/1631-path-with-minimum-effort/dijkstra-minimax.py), [prim](solutions/1631-path-with-minimum-effort/prim.py) |
 | – | [Formula Numbers](attempts/formula-numbers/notes.md) | Stack & Queue | 3 | 12-08 C · 12-09 B · 12-13 B | [recursion-two-stack](solutions/formula-numbers/recursion-two-stack.py) |
 | – | [Ice Cream Truck](attempts/ice-cream-truck/notes.md) | Graph | 1 | 12-16 C | [bfs-earliest-arrival](solutions/ice-cream-truck/bfs-earliest-arrival.py) |
-| – | [Linear Four Numbers](attempts/linear-four-numbers/notes.md) | Hash Table | 1 | 12-14 B | [hashmap-pair-products](solutions/linear-four-numbers/hashmap-pair-products.py) |
+| – | [Linear Four Numbers](attempts/linear-four-numbers/notes.md) | Hash Table | 2 | 12-14 B, 12-20 B | [hashmap-pair-products](solutions/linear-four-numbers/hashmap-pair-products.py), [plain-dict](solutions/linear-four-numbers/plain-dict.py) |
 | – | [Nickname Grouping](attempts/nickname-grouping/notes.md) | Greedy | 2 | 12-15 C, 12-16 B | [counts-deal](solutions/nickname-grouping/counts-deal.py), [heap-most-first](solutions/nickname-grouping/heap-most-first.py) |
