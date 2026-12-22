@@ -37,3 +37,18 @@
 - 手跑：是（手跑代替运行，提交前，抓到了 bug）。
 - 判 A（自己发现、自己改完再交），但 30min 超出 25 分钟限时。
 - 口诀：新增、淘汰各写两行（一行链表、一行 dict）。
+
+## 2026-12-21 · B · 15min（四刷；清单最后一题）
+
+- 口述：打字。双向链表 + dict；dummy 的 head 和 end 先互相连起来。get 和 put 的"移到 front"、key 已存在时更新、满了删 end 前面那个，都是追问后补上的。空间说成 n（应为 O(capacity)）。没想到删 dict 要用节点里存的 key。
+- 问了 Node 怎么写，以及 `self.cache[key, Node] = {}` 这个语法错（类型标注应写成 `self.cache: dict[int, Node] = {}`）。
+- 运行（OOD）中修了 3 处：
+  1. `self.cache[key] = self.cache.get(key, [node])` 存成了 list，报 AttributeError: 'list' has no attribute 'prev'。Quan 以为写之前要防 KeyError：写入从来不会报 KeyError，只有读才会；`defaultdict(Node)` 也不行（Node 必须传参数，而且读一次就会插入假节点）。
+  2. `remove` 里写成 `node.nxt`。
+  3. 淘汰时 `self.cache.pop(key, None)` pop 的是新 key，旧节点还留在 dict 里，所以 get(2) 返回 2（期望 -1）。改成先存 `old_key = self.end.prev.key`。
+- 改后跟 OrderedDict 随机对拍 3000 组一致。
+- 手跑：运行代替（OOD）。
+- 口诀：写入 dict 不会 KeyError，只有读才会；淘汰节点时，dict 的 key 从节点里拿，所以节点要存 key。
+- 改进：两个分支都有 add_at_front，可以提到外面；`pop(old_key)` 不需要默认值；结尾的 return 可以删。
+- 复杂度：每个操作 O(1)，空间 O(capacity)。
+- 数据放大：多线程时 get 也会改链表，所以也要加锁，或者分片；放不下一台机器就按 key 做一致性哈希。
