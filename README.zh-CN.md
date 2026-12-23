@@ -66,3 +66,4 @@
 | – | [Linear Four Numbers](attempts/linear-four-numbers/notes.md) | 哈希表 | 3 | 12-14 B, 12-20 B, 12-21 A | [hashmap-pair-products](solutions/linear-four-numbers/hashmap-pair-products.py), [plain-dict](solutions/linear-four-numbers/plain-dict.py) |
 | – | [Nickname Grouping](attempts/nickname-grouping/notes.md) | 贪心 | 3 | 12-15 C, 12-16 B, 12-20 B | [counts-deal](solutions/nickname-grouping/counts-deal.py), [heap-most-first](solutions/nickname-grouping/heap-most-first.py) |
 | – | [Kinematics](attempts/kinematics/notes.md) | 数学 | 1 | 12-20 B | [three-functions](solutions/kinematics/three-functions.py), [rear-end-simulation](solutions/kinematics/rear-end-simulation.py) |
+| – | [Sensor Time Sync](attempts/sensor-time-sync/notes.md) | 双指针 | 1 | 12-22 C | [two-pointers](solutions/sensor-time-sync/two-pointers.py) |
