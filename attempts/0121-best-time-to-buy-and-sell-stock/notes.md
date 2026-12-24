@@ -79,3 +79,15 @@
 - invariant：low = 今天及之前最低价，price − low = 今天卖的最大利润，best 取最大。
 - 改进：best 初始化 0（不交易），low = prices[0]。
 - 复杂度：O(n) / O(1)。数据放大：并行版 (low, high, best) 按序合并。
+
+## 2026-12-23 · B · 15min（并行版，第一档；限时 10 分钟；Quan 自评 A）
+
+- 口述：是（打字），很简略：split / summary 每段 / merge；summary 存 low high best；merge 顺序不能换；O(N)。merge 细节和 split 边界说"我会，直接写"。
+- 逻辑全对（split、summary 三个数、merge 三项含跨块 `righthigh - leftlow`、`merged = processed[0]`、`list(map)`）。改完与暴力对拍 3000 组一致。
+- 记 B 的两个原因（各自独立）：
+  1. 第一次运行不过：三个函数放在 class 里，没有 `self` 也没有 `@staticmethod`，却用 `self.split(...)` 调用 → TypeError（多传了 self）。**第三次犯（12-06、12-13）**，写之前也提醒过。Quan 的说法：网页上不能跑、看不到报错，否则能发现。
+  2. 用时 15 分钟，超过限时 10 分钟。
+- 不计入的：`cocurrent` 拼写、`ProcessorPoolExecutor` 类名（v1 是 `from future import ProcessorPool`、`max_work`）。Quan 认为库名不会考、可以现场问，同意不计。正确写法：`from concurrent.futures import ProcessPoolExecutor`，`ProcessPoolExecutor(max_workers=...)`。
+- 手跑：是，但第一遍没照代码走：v1 的 `if workers < len(prices)`（3 < 6 成立）被填成不成立；指出后在代码里改成 `>`，输入 1 的表才和代码一致。输入 2（`[5,1]`, workers=4）和"能不能执行"表没填，我替他原样跑的。
+- 边界：`prices = []` 时 workers 被压成 0 → 除零；LC 保证 n ≥ 1。
+- 口诀：函数写进 class 就二选一：形参加 `self`，或头上加 `@staticmethod`。
