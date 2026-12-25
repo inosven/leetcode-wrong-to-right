@@ -68,3 +68,4 @@ Result: A = solved independently · B = right idea, but with bugs · C = no idea
 | – | [Nickname Grouping](attempts/nickname-grouping/notes.md) | Greedy | 3 | 12-15 C, 12-16 B, 12-20 B | [counts-deal](solutions/nickname-grouping/counts-deal.py), [heap-most-first](solutions/nickname-grouping/heap-most-first.py) |
 | – | [Kinematics](attempts/kinematics/notes.md) | Math | 2 | 12-20 B, 12-23 B | [three-functions](solutions/kinematics/three-functions.py), [rear-end-simulation](solutions/kinematics/rear-end-simulation.py) |
 | – | [Sensor Time Sync](attempts/sensor-time-sync/notes.md) | Two Pointers | 2 | 12-22 C, 12-23 B | [two-pointers](solutions/sensor-time-sync/two-pointers.py) |
+| – | [Team Split](attempts/team-split/notes.md) | Dynamic Programming | 1 | 12-24 B | [knapsack-count-3d](solutions/team-split/knapsack-count-3d.py), [knapsack-count-2d](solutions/team-split/knapsack-count-2d.py) |
