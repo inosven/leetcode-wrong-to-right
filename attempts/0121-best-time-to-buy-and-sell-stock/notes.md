@@ -91,3 +91,19 @@
 - 手跑：是，但第一遍没照代码走：v1 的 `if workers < len(prices)`（3 < 6 成立）被填成不成立；指出后在代码里改成 `>`，输入 1 的表才和代码一致。输入 2（`[5,1]`, workers=4）和"能不能执行"表没填，我替他原样跑的。
 - 边界：`prices = []` 时 workers 被压成 0 → 除零；LC 保证 n ≥ 1。
 - 口诀：函数写进 class 就二选一：形参加 `self`，或头上加 `@staticmethod`。
+
+## 2026-12-26 · B · 15min（并行版，第一档；限时 10 分钟；Quan 自评 A）
+
+- 口述：否（直接贴代码）。
+- 算法全对（summary 三个数、merge 三项含 `right_hi - left_lo`、`merged = result[0]`、`list(map)`）。最终版改 import 拼写后真进程池跑 4 组全对，算法部分与暴力对拍 20000 组一致。
+- 记 B 的原因：第一次运行不过 + 超时（15 > 10）。出错点按顺序：
+  1. `split` 用 `i` 当切片起点（`prices[i:i+groups_size]`），`start` 累加了却没用。**手跑自己发现并改掉**（不计）。
+  2. 三个 `def` 缩进 8 格，写在 `maxProfit` 的 `return` 之后 → UnboundLocalError（`def` 是执行语句，return 后永远执行不到）。
+  3. `with ProcessPoolExecutor as executor` 没加括号（拿到的是类不是对象）。
+  4. 改成 4 格缩进后还在 class 里 → NameError。**"函数放哪"第四次犯（12-06、12-13、12-23）**。
+- 不计入的：`process.futures` / `cocurrent` 拼写（Quan：不会考背模块名）。
+- 手跑：是（打字），输入 1（`[7,1,5,3,6,4]`, workers=2）split 表、两段 summary、merge `(1,7,5)`、返回 5 全对；输入 2 和"名字此刻存在吗"两问没答，bug 2–4 正在那两问上。
+- 缩进决定名字属于谁：0 格属于模块，直接 `split(...)`；4 格属于类，要 `self.split` 且有 `self` 形参；8 格属于方法，`def` 执行之后才可用。进程池要 pickle 函数，只有模块顶层的能传 → 三个函数固定放顶层。
+- 好的地方：`max_workers = len(chunks)`（workers > n 时不多开进程）。
+- 边界：`prices = []` → `n // 0`；macOS 调用处要 `if __name__ == "__main__":`。
+- 口诀：先 def 后调用；给进程池的函数放顶层；with 后面要对象，类名加括号。
