@@ -13,3 +13,18 @@
 - 复杂度：每次操作 O(1)（不算等待），空间 O(capacity)。
 - 改进：一把锁两个 Condition（not_full / not_empty），各 `notify()` 一个，避免惊群（solutions/two-conditions.py）。单 Condition 版不能用 `notify()`，会叫错人全体卡死。
 - 数据放大：线程多 → 两个条件变量 + notify；更高吞吐 → 环形数组 + 头尾两把锁；跨机器 → 消息队列 + 背压。
+
+## 2026-12-26 · B · 15min（12-23 C 后第 1 天；限时 20 分钟；Quan 自评 B）
+
+- 口述：是（打字）：用 while，做完通知所有等待的。while 的理由说成"要一直检查有没有锁"；纠正：重新检查的是条件（满/空），被叫醒到拿回锁之间别人可能抢走空位/元素；`wait()` 返回时锁已自动拿回。没说用什么同步工具。
+- v1：骨架对（`while 条件: wait` → 动作 → `notify_all`），但 API 全忘："我记不清怎么用thread了"。没有 Condition、没有 with，`wait()` / `notify_all()` 当全局函数写。
+- 我给了 Condition 的 4 个事实和 7 处待补的表，没给拼好的代码。追问"锁是哪个"：Condition() 内部自带一把锁，`with self.cond` 就是拿它；`Condition(self.lock)` 是自己传一把。
+- v2 补了 `self.cond`、`with self.cond:`、enqueue 的 `self.cond.wait()`。剩下的（我给了最小修改）：
+  1. 没 `from collections import deque`。
+  2. **动作和 notify 掉到 with 外面（缩进）** → `RuntimeError: cannot notify on un-acquired lock`；即使不报错，检查和 append 之间放了锁，两个生产者都看到"不满"会超容量。
+  3. `q.append` / `q.popleft` 没 `self.`（12-23 同一个错：`len(q)`）。
+  4. dequeue 里 `wait()` 没 `self.cond.`；`popleft()` 的值丢了，返回 None。
+  5. `size` 没持锁。
+- 运行：Quan 没跑；我跑的最小修改版，4 生产者 4 消费者，容量 1/2/3 各 200 轮，`[0..19] 0`，无死锁。
+- 口诀：with 里面三件事，查、做、叫，一件都不能掉出来。判断一行在不在 with 里：它碰了 self.q，或者是 wait/notify 吗。
+- 改进 / 数据放大：两个 Condition 共用一把锁 + `notify()`；头尾各一把锁；跨机器用消息队列 + 背压。
