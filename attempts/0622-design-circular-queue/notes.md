@@ -69,3 +69,13 @@
 - 改进：deQueue 里置 None 不是必需的。
 - 复杂度：O(1) / O(k)。
 - 数据放大：多线程时"满了先 deQueue 再写"必须在同一把锁里；覆盖式下生产者也会改 front，单生产单消费的无锁前提不成立。
+
+## 2026-12-26 · B · 15min（覆盖式变体三刷；限时 10 分钟；Quan 自评 A）
+
+- 口述：否，直接贴代码。
+- 我问手跑时说「自信，免手跑」（贴完代码之后说的）；原样运行第一次不过 → 不是 A；另外 15 > 限时 10。
+- 实现错 ×1：空队列 `deQueue()` 返回 `-1`，签名是 `-> bool`，应 `False`（`-1` 还是真值）。照 `Front` / `Rear` 的 guard 抄的。Quan 引了题面 Rear 那句（空返回 -1）；答：那句说的是 Rear，deQueue 是 boolean。
+- 其余全对：`head / rear / count`，`rear = -1` 起步先加再写；覆盖 = 满了先 `self.deQueue()` 再正常入队，三个变量都由已有代码维护。改 `False` 后与 deque 参考对拍 5000 组（k 1–4，含覆盖）一致。
+- invariant：队列 = 从 head 起连续 count 格（绕圈），rear 是最后一格下标。
+- 口诀：写 return 前看一眼签名箭头后面的类型。
+- 改进：rear 可由 `(head + count - 1) % k` 算出。数据放大：ring buffer；SPSC 可无锁，覆盖式下生产者也动 head 需加锁。
