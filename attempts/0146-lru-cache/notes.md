@@ -52,3 +52,14 @@
 - 改进：两个分支都有 add_at_front，可以提到外面；`pop(old_key)` 不需要默认值；结尾的 return 可以删。
 - 复杂度：每个操作 O(1)，空间 O(capacity)。
 - 数据放大：多线程时 get 也会改链表，所以也要加锁，或者分片；放不下一台机器就按 key 做一致性哈希。
+
+## 2026-12-26 · B · 15min（五刷；12-21 B 的重写；限时 15 分钟；Quan 自评 A）
+
+- 口述：否，直接贴代码。
+- 结构全对：dict + 双向链表 + 两个哨兵，`remove` / `add_at_front` 指针顺序对，`put` 更新已有 key 对，所有 `self.` 都写了。
+- 实现错 ×1：淘汰时 `self.cache.pop(prev_tail)` 传了 Node 对象，字典的 key 是整数 → `KeyError`（`LRUCache(2)` 第 4 步 `put(3,3)`）。改 `prev_tail.key` 后与 OrderedDict 参考对拍 3000 组一致。第一次运行不过 → 按规则记 B。
+- Quan："记不清怎么删除 node"。讲了：`del d[k]` / `d.pop(k)` 只认 key；pop 括号里放的东西和 `self.cache[...] = node` 方括号里的是同一种；没有按 value 删，所以 Node 要存 key。
+- 手跑：是（打字，问了才填，只填了输入 1 的前 5 步）：`put(3,3)` 后链表填成 `(1,1)(3,3)`（照代码是 3 在前）；淘汰那几行要求单独写出 pop 的参数类型，跳过了，bug 正在那一行。
+- 提醒：`class Node` 写在 LRUCache 下面，而 `remove(self, node: Node)` 有类型标注，Python < 3.14 定义类时会 NameError（本地 3.14 不报）。把 Node 挪到上面。
+- 口诀：字典认 key，链表认节点；从链表回字典，要带 `.key`。
+- 改进 / 数据放大：抽 `move_to_front`；多线程下 get 也要加锁，按 key 分片；Redis 式近似 LRU。
