@@ -63,3 +63,10 @@
 - 提醒：`class Node` 写在 LRUCache 下面，而 `remove(self, node: Node)` 有类型标注，Python < 3.14 定义类时会 NameError（本地 3.14 不报）。把 Node 挪到上面。
 - 口诀：字典认 key，链表认节点；从链表回字典，要带 `.key`。
 - 改进 / 数据放大：抽 `move_to_front`；多线程下 get 也要加锁，按 key 分片；Redis 式近似 LRU。
+
+## 2026-12-28 · A · 15min（限时 15；可免手跑）
+
+- 口述：dict 存 key → 节点，双链表存使用顺序。
+- 原样运行：LC 例子 `[1, -1, -1, 3, 4]` 正确；与 OrderedDict 对拍 3000 组随机操作一致。首跑全过，记 A。
+- 12-26 的错（淘汰时 `pop(prev_tail)` 用了节点而不是 key）这次写对：`self.cache.pop(prev_tail.key)`。
+- 小点：`Node` 定义在 `LRUCache` 后面，运行时才用到所以没问题；若在类型注解里写 `Node`，旧版本 Python 会 NameError，放前面更稳。
