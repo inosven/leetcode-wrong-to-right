@@ -79,3 +79,12 @@
 - invariant：队列 = 从 head 起连续 count 格（绕圈），rear 是最后一格下标。
 - 口诀：写 return 前看一眼签名箭头后面的类型。
 - 改进：rear 可由 `(head + count - 1) % k` 算出。数据放大：ring buffer；SPSC 可无锁，覆盖式下生产者也动 head 需加锁。
+
+## 2026-12-28 · B · 15min（覆盖式变体；限时 10；要手跑）
+
+- 口述：先说"enQueue 只动 rear、dequeue 只动 front"，指出满时要挤掉队头后改为"满了就 deQueue 再 enQueue"。变量含义没单独说。
+- 交代码后问"跑过了吗"，Quan 没跑，直接问下一题；我替他跑：`k=2` 的 9 步输出 `[True, True, True, -1, -1, False, False, False, -1]`，期望 `[True, True, True, 2, 3, True, True, False, -1]`。
+- 错（实现错）：`count` 只读不写，enQueue 漏 `+= 1`、deQueue 漏 `-= 1`，队列永远"空"。和 12-03 的 `ava` 只读不写同一类。
+- v2 补上后 9 步对，与 deque 对拍 5000 组随机操作一致。
+- 首跑错、超时（15 > 10）、没手跑，记 B。
+- 口诀：计数器只读不写等于没有；每个 `if self.count ...` 都去找对应的 `+=` / `-=`。
