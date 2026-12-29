@@ -73,4 +73,4 @@
 | – | [Nickname Grouping](attempts/nickname-grouping/notes.md) | 贪心 | 4 | 12-15 C, 12-16 B, 12-20 B, 12-28 B | [counts-deal](solutions/nickname-grouping/counts-deal.py), [heap-most-first](solutions/nickname-grouping/heap-most-first.py) |
 | – | [Kinematics](attempts/kinematics/notes.md) | 数学 | 3 | 12-20 B, 12-23 B, 12-26 A | [three-functions](solutions/kinematics/three-functions.py), [rear-end-simulation](solutions/kinematics/rear-end-simulation.py) |
 | – | [Sensor Time Sync](attempts/sensor-time-sync/notes.md) | 双指针 | 3 | 12-22 C, 12-23 B, 12-26 B | [two-pointers](solutions/sensor-time-sync/two-pointers.py) |
-| – | [Team Split](attempts/team-split/notes.md) | 动态规划 | 1 | 12-24 B | [knapsack-count-3d](solutions/team-split/knapsack-count-3d.py), [knapsack-count-2d](solutions/team-split/knapsack-count-2d.py) |
+| – | [Team Split](attempts/team-split/notes.md) | 动态规划 | 2 | 12-24 B, 12-28 B | [knapsack-count-3d](solutions/team-split/knapsack-count-3d.py), [knapsack-count-2d](solutions/team-split/knapsack-count-2d.py) |
