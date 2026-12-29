@@ -25,3 +25,13 @@
 - 我指出后加了 `self.`，示例 `[True, True, False, False, False, True]`，随机对拍 3000 组一致。
 - 当天同一类错第四次（LC 121 并行、传感器同步、LC 1188、本题）：class 里的名字归属。
 - 口诀：在 class 里，凡是要跨方法用的东西，写之前先打 `self.`。
+
+## 2026-12-28 · B · 5min（限时 10；可免手跑，没说「自信，免手跑」；Quan 自评 A）
+
+- 口述：dict `message → time`，能打印才更新。
+- 错（定义错）：新消息先 `self.log[message] = timestamp` 再往下比较，diff = 0 < 10 → False。原样运行例子 `[False, False, False, False, False, True]`，期望 `[True, True, False, False, False, True]`。
+- 修：新消息分支里直接 `return True`。
+- invariant：`log[m]` = m 上次**打印**的时间，没打印就不能写。和口述的"能打印才更新"一致，代码违反了它。
+- 首跑结果错，记 B（Quan 自评 A）。
+- 模板：哈希表记"上次发生时间"做去重/限流；"窗口内最多 N 次"要换成每个 key 一个 deque 存时间戳（滑动窗口）。
+- 口诀：dict 里存的值要和定义一致，没发生的事不要先写进去。
