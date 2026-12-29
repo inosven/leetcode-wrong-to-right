@@ -89,3 +89,14 @@
 - 首跑没有输出、没手跑，记 B。
 - 口诀：外层函数最后一行看是不是 `return`；内部函数定义了不算，调用了才算。
 - 仍欠的 follow-up：未定义变量 / 成环 → `visiting` 集合检测，抛 ValueError。
+
+## 2026-12-29 · B · 20min（要手跑；限 25）
+
+- 口述（被要求后补）：dict 存公式，变量递归求值 + memo，括号和优先级用双栈。
+- 手跑（纸上）：expressions dict、`get_val(x) → y → z` 的递归进出对；但没展开 `cal()` 内部，y 那层直接写了结果（还写成 `2 - 4 = 2`，应为 10 - 4 = 6）。
+- Quan 交时说「自信 A」。原样运行：`cal()` 里 `op = nums.pop()`，应为 `ops.pop()`（Quan：笔误）。例 1 在 `y = z - 4` 收尾时 nums 已空 → IndexError；`14 - 3 / 2` 之类 op pop 到数字 → `UnboundLocalError: val`。
+- 改一处后 5 例（12 / 10 / -10 / 13 / 6）对，随机 3000 组与 eval 一致。上次漏的 `target` 参数和 `return get_val(target)` 这次都在；括号、负号补 0、变量名、memo 都对。
+- 首跑报错；这题本来就是要手跑（上次自信免手跑没过），记 B。Quan 先说自信 A，后同意 B。
+- 改进：`cal()` 末尾 `else: raise ValueError(op)`，拿错栈会立刻暴露。
+- 仍欠 follow-up：未定义变量 / 成环 → visiting 集合检测。
+- 口诀：pop 之前看一眼栈名：数从 nums 拿，符号从 ops 拿；手跑遇到函数调用要进去写。
