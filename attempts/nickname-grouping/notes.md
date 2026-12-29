@@ -54,3 +54,18 @@
 - 首跑结果错，记 B。
 - 口诀：往格子里放东西用 `.append`，`=` 是换掉整格。
 - 英文：发牌 = round-robin（distribution / assignment），也可说 dealing。
+
+## 2026-12-29 · B · 10min（第一档；可免手跑）
+
+- 思路对：Counter，次数 > n//k 返回 []；按 counter 顺序连续发牌，位置 p 去 `p % 组数`。
+- 5 处错（按首个出错点）：
+  1. 签名 `nickname(self,nicknames)` 没有 k → NameError。
+  2. `c.values` 少 `()` → TypeError。
+  3. `ans = [] * k` 得到 `[]`，没有组。
+  4. `c.items` 少 `()`。
+  5. 取模用 `% k`（每组人数）而不是组数 n//k → 例 1 在 cy 处 `4 % 3 = 1`、di `5 % 3 = 2` → IndexError。
+  - 3、5 是同一个定义错：k 是每组人数，组数是 n//k。`most_count = n//k` 值对，但没叫 groups，下面就顺手写成 k。12-28 用 `n_groups` 时这里是对的。
+- 全修后例子对，检查器随机 20000 组全过。
+- 追问"k 是每组 k 个人吗"：是。
+- 改进：先写 `groups = n // k`，上限、ans 长度、取模三处都用它。
+- 口诀：k 是每组几人，n//k 是几组；数组长度和取模用「几组」。
