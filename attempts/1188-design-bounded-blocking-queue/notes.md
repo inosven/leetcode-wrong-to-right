@@ -28,3 +28,14 @@
 - 运行：Quan 没跑；我跑的最小修改版，4 生产者 4 消费者，容量 1/2/3 各 200 轮，`[0..19] 0`，无死锁。
 - 口诀：with 里面三件事，查、做、叫，一件都不能掉出来。判断一行在不在 with 里：它碰了 self.q，或者是 wait/notify 吗。
 - 改进 / 数据放大：两个 Condition 共用一把锁 + `notify()`；头尾各一把锁；跨机器用消息队列 + 背压。
+
+## 2026-12-28 · B · 10min（限时 20；可免手跑，没说「自信，免手跑」）
+
+- 口述：一句话「notify_all 和 wait」。
+- Condition 用法全对（with 拿锁、while 重查、wait、notify_all 都在同一个 with 里）。
+- 首交四处实现错，按运行顺序：`self.append(element)` 应为 `self.q.append`（AttributeError）；`nofity_all` 拼错（AttributeError）；`dequeue` 的 `popleft()` 结果没 return；`@property def size` 让 LC 的 `queue.size()` 变成调用 int（TypeError）。`from concurrent.future import threading` 应为 `import threading`，模块名不扣分。
+- 追问为什么去掉 `@property`：property 让 `queue.size` 直接得到值，`queue.size()` 就是调用 int；LC 按题目调用 `size()`，接口由题目定。
+- `Condition()` 默认是 RLock，所以 with 里再调 `self.size()`（又 with 一次）不会死锁。
+- v2 全修好；4 生产 4 消费、容量 1/2/3 测试全部到齐、无死锁。
+- 首跑报错，记 B。
+- 口诀：容器操作写 `self.q.xxx`；dequeue 取出的值要 return；题目怎么调就怎么定义。
