@@ -107,3 +107,14 @@
 - 好的地方：`max_workers = len(chunks)`（workers > n 时不多开进程）。
 - 边界：`prices = []` → `n // 0`；macOS 调用处要 `if __name__ == "__main__":`。
 - 口诀：先 def 后调用；给进程池的函数放顶层；with 后面要对象，类名加括号。
+
+## 2026-12-28 · B · 15min（并行版；第一档；限时 10）
+
+- 口述：三个函数分工对（split / summary 多返回 lo、hi / merge）；`def` 放顶层、不带 self，位置对。没说「自信，免手跑」，也没手跑。
+- 模块名 `cocurrent` 拼错不扣分（Quan 的规则）。改成 `concurrent` 后运行：
+  1. `with ProcessPoolExecutor as executor` 少括号 → `TypeError: 'type' object does not support the context manager protocol`（12-23 也错在这里）。
+  2. `summary` 的 `return` 缩进进了 `for` 循环，看完第一个价格就返回；只修 1 时输出 `[0,0,0]`。
+  3. `merge` 里 `right_lo, right_hi, right_best = left`，应为 `right`；修 1、2 后输出 `[6,5,1]`（期望 `[5,5,0]`）。
+- 三处都修后例子全对，对拍 150 组（真进程池）一致。
+- 首跑报错，并且超时（15 > 10），记 B。Quan 觉得可以算 A，但同意记 B。
+- 口诀：`return` 的缩进决定看完了多少数据；左右成对的变量拆完对一眼名字。
