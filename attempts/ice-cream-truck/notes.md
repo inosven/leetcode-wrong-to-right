@@ -57,3 +57,13 @@
 - Quan 自己指出 v2 是 mnT、d 表是 mn+T。讲了为什么能拆：可以原地等，第 t 秒能否在某格只看 `d <= t`，时间不用进 BFS 状态；"必须每秒走"的 follow-up 拆不开（要看奇偶）。
 - v3 写 d 表：查 visited 写成 `d[nc][nr]`、写的是 `d[nr][nc]`，例 1–3 死循环，`[".."]` IndexError。改成 `d[nr][nc]` 后 4 个例子对。常犯错"网格 r/c 写反"。
 - 口诀：查 visited 和写 visited 用同一个表达式（写完赋值那行，原样复制到 if 里）。
+
+## 2026-12-29 · B · 15min（第一档；可免手跑；限 20）
+
+- 思路对：BFS 算最早到达 d 表，再扫车 `d <= t`，O(mn+T)。`d[r][c]` 下标顺序、入队时标记都对（12-28 v3 的 `d[nc][nr]` 没再犯）。
+- 首跑报错，两处实现错：
+  1. `[[float('inf') * cols] for ...]` 括号放错，`inf * cols` 还是 inf，每行只有 1 个元素 → BFS 走到 (0,1) 时 IndexError。
+  2. `for t in truck:` 的 t 是位置不是时间 → `time <= t` 是 int 和 list 比较，TypeError；`return t` 也返回了位置。
+- 修后 4 例 3 / -1 / 0 / 1，与逐秒模拟对拍 5000 组一致。
+- 追问 `for t, (r, c) in enumerate(truck)` 怎么写：enumerate 给 (下标, 元素)，下标就是 t；也可以写 `for t, pos in enumerate(truck)` 然后 `r = pos[0]`。
+- 口诀：`*` 放在 list 外面才是复制，放在里面只是算数；循环变量叫 t 就得真的是时间。
