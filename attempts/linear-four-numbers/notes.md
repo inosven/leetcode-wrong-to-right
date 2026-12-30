@@ -64,3 +64,11 @@ Follow-up：返回 [i, j, k, l]，没有则 []。
 - 没说「自信，免手跑」；首跑报错，记 B。
 - 改进：`pairs = diff.get(prod)` 一次查找，也不会写反。
 - 口诀：`容器[key]`，先写容器名。
+
+## 2026-12-30 · A（语法 1 处）· 5min（第一档；可免手跑；限 15）
+
+- 思路同前，`range(i+1, n)`、`diff[prod]` 都对（12-29 的 dict/key 写反没再犯）。
+- 首跑 UnboundLocalError：内层 `for l in range(l+1, n)`，应为 `k+1`。改一个字母后例子 True / False，对拍 20000 组一致。
+- 我先判 B（用错另一个变量）；Quan 说是按错键，让我问总教练。总教练定：首跑只报 SyntaxError / NameError / UnboundLocalError、只有 1 处、改 1 个 token 不改逻辑、仍在时限内 → A（语法 1 处），不问原因。下次复查必须首跑完全干净才保住 A，否则 B 并回第一档。
+- follow-up 返回下标：key 是 `nums[i] - nums[j]`，等式 `nums[i] = nums[k]*nums[l] + nums[j]`，按题目位置返回 `[i, k, l, j]`。
+- 口诀：内层循环的起点写外层的变量。
