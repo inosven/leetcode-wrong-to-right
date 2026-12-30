@@ -28,7 +28,7 @@ https://leetcode.com/problems/meeting-rooms-ii/ （会员题）
   1. `heapq.heappush(rightends)` / `heappush(meetings[0][1])` 少一个参数 → TypeError。
   2. `rightends[-1]`：堆顶是 `[0]`。例 3 照代码跑返回 4。
   3. `else: rightends.append(...)` 破坏堆序；反例 `[[12,25],[12,17],[20,25]]` → 3（应为 2）。只修 2 时对拍错 6063/20000。
-- 手跑：有，但跑的是心里的意思（`[3,4]` 那步拿 3 比，代码是 `[-1]` = 4）。
+- 手跑：有，照代码走，但记不清堆顶是 `[0]` 还是 `[-1]`（`[3,4]` 那步拿 3 比，代码是 `[-1]` = 4）。（Quan 更正）
 - 全修后 3 例 2/1/2，对拍 20000 组一致。
 - 复杂度：每次 heapify O(n) → O(n²)；改进 `heapq.heapreplace(rightends, meeting[1])` → O(n log n)。
-- 口诀：堆顶看 `[0]`；进出堆只用 heapq 的函数；手跑照代码的字跑。
+- 口诀：堆顶看 `[0]`；进出堆只用 heapq 的函数。
