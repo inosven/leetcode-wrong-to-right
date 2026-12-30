@@ -20,3 +20,15 @@ https://leetcode.com/problems/meeting-rooms-ii/ （会员题）
 - 复杂度：v7 O(n · 房间数)，最坏 O(n²)；堆 / 扫描线 O(n log n)；时间范围小可差分数组 O(n + T)。
 - 改进：`max(rightend[i], meeting[1])` 恒等于 `meeting[1]`；list 换最小堆只看堆顶。
 - 口诀：只记一个边界，只能管一间房；找空房，找到就 break，找不到才开新的。
+
+## 2026-12-30 · B · 15min（第 2 次，C 后第 1 天；最小堆版；要手跑）
+
+- 先交了房间列表版（不在清单，没手跑，不计分）：`lamda` 拼错；`append(meetings[0][1])` 在 sort 前；`elif meeting[0] < all(rightends)`：all 返回 bool，而且"全满"在循环内判断 → 应用 flag，循环外 append。修后对拍 20000 组一致。
+- 最小堆版思路对（堆顶 = 最早空出的房间，连它都不空就开新房）。3 处实现错：
+  1. `heapq.heappush(rightends)` / `heappush(meetings[0][1])` 少一个参数 → TypeError。
+  2. `rightends[-1]`：堆顶是 `[0]`。例 3 照代码跑返回 4。
+  3. `else: rightends.append(...)` 破坏堆序；反例 `[[12,25],[12,17],[20,25]]` → 3（应为 2）。只修 2 时对拍错 6063/20000。
+- 手跑：有，但跑的是心里的意思（`[3,4]` 那步拿 3 比，代码是 `[-1]` = 4）。
+- 全修后 3 例 2/1/2，对拍 20000 组一致。
+- 复杂度：每次 heapify O(n) → O(n²)；改进 `heapq.heapreplace(rightends, meeting[1])` → O(n log n)。
+- 口诀：堆顶看 `[0]`；进出堆只用 heapq 的函数；手跑照代码的字跑。
