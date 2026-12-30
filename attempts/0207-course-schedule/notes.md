@@ -15,3 +15,14 @@ https://leetcode.com/problems/course-schedule/
 - 复杂度：每弹一门扫所有 list，O(V·(V+E))。Quan 自己指出：拿 graph 当入度表用，所以慢。标准：`graph[b]` + 整数 `indeg[a]`，O(V+E)。
 - 首跑报错，没说自信免手跑，记 B。
 - 口诀：入队只在「刚变成 0」的那一刻，写在减的那一行下面。
+
+## 2026-12-29 · B · 10min（第 2 次，清单外；标准邻接表 + 整数入度）
+
+- 按上午讲的标准写法重写：`graph[bi].append(ai)` + 入度数组 + Kahn，O(V+E)。
+- 3 处错：
+  1. `indegrees = [] * numCourses` → `[]`，IndexError（应为 `[0] * numCourses`）。
+  2. `range(indegrees)` → TypeError（应为 `range(len(...))`）。
+  3. 定义错：`indegrees[bi] += 1`，应为 `indegrees[ai]`（边 bi → ai，箭头指向 ai；下面减的也是 ai）。修 1、2 后 `2, [[1,0]]` 返回 False。
+- 全修后 4 例对，对拍 5000 组一致。
+- 改进：`if len(q) == 0: return False` 多余；最后可改为 `taken == numCourses`。
+- 口诀：入度加在箭头指向的那头；加和减要落在同一个点上。
