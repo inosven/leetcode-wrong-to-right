@@ -67,3 +67,11 @@
 - 修后 4 例 3 / -1 / 0 / 1，与逐秒模拟对拍 5000 组一致。
 - 追问 `for t, (r, c) in enumerate(truck)` 怎么写：enumerate 给 (下标, 元素)，下标就是 t；也可以写 `for t, pos in enumerate(truck)` 然后 `r = pos[0]`。
 - 口诀：`*` 放在 list 外面才是复制，放在里面只是算数；循环变量叫 t 就得真的是时间。
+
+## 2026-12-30 · B · 10min（第一档；可免手跑；限 20）
+
+- 口述：先统计 minD，再比较。
+- Quan 自评 A。首跑 IndexError：`[[float('inf') * cols] for ...]` 括号放错，和 12-29 同一个错（每行只有 1 格）。改后 3 例 3 / -1 / 0，对拍 5000 组一致。
+- 12-29 的 t 当位置这次用 `for t, (r,c) in enumerate(truck)` 改对了。
+- IndexError 不属于「语法 1 处」，记 B（Quan 同意）。
+- 口诀：`*` 放在方括号外面才是复制；固定写法 `[[x] * cols for _ in range(rows)]`。
