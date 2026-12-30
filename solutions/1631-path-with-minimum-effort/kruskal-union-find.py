@@ -1,6 +1,34 @@
-# LC 1631 Path With Minimum Effort — 并查集（Kruskal）
+# LC 1631 Path With Minimum Effort — 并查集（Kruskal），UnionFind 类写法
 # 边按高度差从小到大加入，起点和终点第一次连通时，当前边权就是答案
 # 时间 O(RC · log(RC))（排序），空间 O(RC)
+
+
+class UnionFind:
+    def __init__(self, n):
+        self.father = list(range(n))
+        self.size = [1] * n
+
+    def find(self, x):
+        while self.father[x] != x:
+            self.father[x] = self.father[self.father[x]]   # 路径压缩
+            x = self.father[x]
+        return x
+
+    def union(self, a, b):
+        root_a = self.find(a)
+        root_b = self.find(b)
+        if root_a == root_b:
+            return False
+        if self.size[root_a] < self.size[root_b]:          # 小树挂到大树下
+            temp = root_a
+            root_a = root_b
+            root_b = temp
+        self.father[root_b] = root_a
+        self.size[root_a] += self.size[root_b]
+        return True
+
+    def connected(self, a, b):
+        return self.find(a) == self.find(b)
 
 
 class Solution:
@@ -23,29 +51,15 @@ class Solution:
                     edges.append((w, node, node + cols))
         edges.sort()
 
-        # 2. 并查集
-        father = list(range(rows * cols))
-
-        def find(x):
-            while father[x] != x:
-                father[x] = father[father[x]]            # 路径压缩
-                x = father[x]
-            return x
-
-        def union(a, b):
-            root_a = find(a)
-            root_b = find(b)
-            if root_a != root_b:
-                father[root_a] = root_b
-
-        # 3. 从小到大加边，起点终点一连通就返回
+        # 2. 从小到大加边，起点和终点一连通就返回
+        uf = UnionFind(rows * cols)
         start = 0
         end = rows * cols - 1
         for edge in edges:
             w = edge[0]
             a = edge[1]
             b = edge[2]
-            union(a, b)
-            if find(start) == find(end):
+            uf.union(a, b)
+            if uf.connected(start, end):
                 return w
         return 0
