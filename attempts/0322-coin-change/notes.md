@@ -29,3 +29,11 @@
 - 口诀：哨兵值只留在表里，return 前翻译成题目要的格式。
 - 复杂度：O(m·amount) / O(m·amount)。改进：一维正序 O(amount)；先无条件 `dp[i][j] = dp[i-1][j]` 再 if 里取 min，少一个分支。
 - 数据放大：amount = 10^9 开不了数组 → 只留最近 max(coins) 个值滚动（dp-rolling.py），或按面值结构另想。
+
+## 2026-12-30 · B · 5min（清单外；Quan 想要 A，按规则 TypeError 记 B）
+
+- 一维完全背包，思路对。实现错 1 处：`dp = [[float('inf')] for _ in ...]` 每格是 `[inf]` 列表 → `min([inf], 1)` TypeError。改 `[float('inf')] * (amount + 1)`。修后对拍 5000 组一致。
+- 注释写 `dp[i][j]`，代码是一维 `dp[j]`：注释要跟代码一致。
+- 追问：为什么 j 可以从 c 开始 → j < c 时一维 dp[j] 本来就是上一行的值，"继承"就是不动；正序 = 完全背包，倒序 = 0/1 背包（416）。
+- 改进：删 `else: dp[j] = dp[j]`；`for j in range(c, amount + 1)`。
+- 口诀：数字用 `*`，列表用推导式；括号只套你要的那几层。
