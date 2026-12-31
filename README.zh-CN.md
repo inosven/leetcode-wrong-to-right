@@ -52,7 +52,7 @@
 | 454 | [4Sum II](https://leetcode.com/problems/4sum-ii/) | 哈希表 | 3 | 11-14 A, 11-19 A, 12-09 B | [hashmap-pair-sums](solutions/0454-4sum-ii/hashmap-pair-sums.py) |
 | 496 | [Next Greater Element I](https://leetcode.com/problems/next-greater-element-i/) | 单调栈 | 3 | 11-14 B, 11-19 B, 11-19 A | [monotonic-stack](solutions/0496-next-greater-element-i/monotonic-stack.py) |
 | 503 | [Next Greater Element II](https://leetcode.com/problems/next-greater-element-ii/) | 单调栈 | 1 | 11-19 A | [monotonic-stack-two-pass](solutions/0503-next-greater-element-ii/monotonic-stack-two-pass.py) |
-| 543 | [Diameter of Binary Tree](https://leetcode.com/problems/diameter-of-binary-tree/) | 二叉树 | 2 | 11-25 C, 11-28 B | [postorder-depth](solutions/0543-diameter-of-binary-tree/postorder-depth.py) |
+| 543 | [Diameter of Binary Tree](https://leetcode.com/problems/diameter-of-binary-tree/) | 二叉树 | 3 | 11-25 C, 11-28 B, 12-30 B（清单外） | [postorder-depth](solutions/0543-diameter-of-binary-tree/postorder-depth.py) |
 | 547 | [Number of Provinces](https://leetcode.com/problems/number-of-provinces/) | 并查集 | 1 | 12-29 B（清单外） | [union-find](solutions/0547-number-of-provinces/union-find.py), [bfs](solutions/0547-number-of-provinces/bfs.py) |
 | 622 | [Design Circular Queue](https://leetcode.com/problems/design-circular-queue/) | 设计题 | 9 | 12-03 B, 12-03 B, 12-06 B, 12-09 B, 12-16 B（覆盖式）, 12-21 B（覆盖式）, 12-26 B（覆盖式）, 12-28 B（覆盖式）, 12-29 A（覆盖式） | [array-front-count](solutions/0622-design-circular-queue/array-front-count.py), [overwrite-reuse-dequeue](solutions/0622-design-circular-queue/overwrite-reuse-dequeue.py) |
 | 684 | [Redundant Connection](https://leetcode.com/problems/redundant-connection/) | 并查集 | 1 | 12-29 B（清单外） | [union-find](solutions/0684-redundant-connection/union-find.py) |
