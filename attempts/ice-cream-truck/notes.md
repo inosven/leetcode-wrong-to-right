@@ -75,3 +75,14 @@
 - 12-29 的 t 当位置这次用 `for t, (r,c) in enumerate(truck)` 改对了。
 - IndexError 不属于「语法 1 处」，记 B（Quan 同意）。
 - 口诀：`*` 放在方括号外面才是复制；固定写法 `[[x] * cols for _ in range(rows)]`。
+
+## 2026-12-31 · B · 10min（第一档）
+
+- 思路一句：BFS 求每格最短时间，再按 t 找 `d <= t`。对。列表括号这次写对了。
+- 3 处错：
+  1. `minT == [float('inf')]` 整表比较，恒 False → BFS 不扩展（应 `minT[nr][nc] == inf`）。
+  2. `truck.items()` → AttributeError（应 `enumerate(truck)`）。首跑错在这里。
+  3. `cols = len(grid)` 应 `len(grid[0])`（方阵碰巧不错，2×4 IndexError）。
+- 修后 3 例 3/-1/0，对拍 5000 组一致。
+- 改进：while 里判 `#` 多余（墙不入队）。
+- 口诀：判一格写下标；带下标遍历 list 用 enumerate；rows/cols = len(grid)/len(grid[0])。
