@@ -16,3 +16,10 @@
 - invariant：write ≤ read（每组至少 1 个字符，写出 1 + len(str(count)) ≤ count 个），所以覆盖写不会踩到还没读的字符。
 - 复杂度：O(n) / O(1)（str(count) 最多 4 位）。改进：`for ch in str(count)` 代替下标循环；if 体缩进 3 格要统一成 4 格。
 - 数据放大：分块各自压缩，相邻块边界同字符的组要合并计数（块返回首尾字符和计数）。
+
+## 2026-12-31 · B · 10min（A 复查没过）
+
+- v1 思路错：dict 按字符汇总，不是按连续段（`aba` → `a2b`）；没原地写 chars；`range(len(chars[1:]))` 从 0 起 → 首字符多数一次、末字符漏（`ab12` 得 `a2b11`）。
+- 讲信号后 v2 重写读写双指针（while 一次跳一段），对拍 20000 组一致。可删：`if read-1 >= 0`（恒真）、`if n <= 1`。
+- 追问 for 版：read 逐格走，走到段尾（`read == n-1 or chars[read+1] != chars[read]`，短路顺序不能反）写入，`anchor` 记段头。已加到 solutions/for-anchor.py。
+- 口诀：连续段用双指针找边界，不用 dict；原地写靠 write ≤ read（写入长度 ≤ 段长）。
